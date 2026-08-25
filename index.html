@@ -2,33 +2,35 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0"
-  >
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <meta
     name="description"
-    content="The Lazy Athlete: realistic meals and nutrition for active people."
+    content="The Lazy Athlete: realistic meals, practical nutrition, and simple systems for active people."
   >
 
   <title>The Lazy Athlete</title>
 
   <style>
+    :root {
+      --cream: #f4efe5;
+      --cream-2: #e9e1d3;
+      --green: #7a9436;
+      --green-dark: #5b7028;
+      --black: #171717;
+      --white: #ffffff;
+      --muted: #66615a;
+      --line: rgba(23, 23, 23, 0.12);
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
 
-    :root {
-      --cream: #f6f0e4;
-      --cream-dark: #e9e0cf;
-      --green: #758f37;
-      --green-dark: #4f6723;
-      --black: #151515;
-      --white: #ffffff;
+    html {
+      scroll-behavior: smooth;
     }
 
     body {
@@ -39,50 +41,65 @@
     }
 
     .container {
-      width: min(1100px, 90%);
-      margin: auto;
+      width: min(1080px, 90%);
+      margin: 0 auto;
     }
 
     header {
-      padding: 24px 0;
-      border-bottom: 1px solid rgba(0,0,0,.12);
+      border-bottom: 1px solid var(--line);
+      background: var(--cream);
+    }
+
+    nav {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
     }
 
     .brand {
       font-weight: 900;
-      font-size: 1.4rem;
       letter-spacing: 2px;
       text-transform: uppercase;
+      font-size: 1.2rem;
     }
 
     .brand span {
       color: var(--green);
     }
 
-    .hero {
-      min-height: 75vh;
-      display: flex;
-      align-items: center;
-      padding: 70px 0;
+    .nav-link {
+      color: var(--black);
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.9rem;
+      text-transform: uppercase;
     }
 
-    .hero-content {
-      max-width: 850px;
+    .hero {
+      padding: 90px 0;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 64px;
+      align-items: center;
     }
 
     .eyebrow {
-      display: inline-block;
-      font-size: .9rem;
-      font-weight: 800;
+      color: var(--green-dark);
+      font-weight: 900;
       letter-spacing: 2px;
       text-transform: uppercase;
-      color: var(--green-dark);
+      font-size: 0.9rem;
       margin-bottom: 18px;
     }
 
     h1 {
-      font-size: clamp(3.4rem, 9vw, 7rem);
-      line-height: .92;
+      font-size: clamp(3.6rem, 8vw, 7rem);
+      line-height: 0.92;
       letter-spacing: -4px;
       text-transform: uppercase;
       margin-bottom: 28px;
@@ -92,10 +109,17 @@
       color: var(--green);
     }
 
-    .hero p {
-      max-width: 680px;
-      font-size: 1.25rem;
-      margin-bottom: 32px;
+    .lead {
+      max-width: 650px;
+      font-size: 1.2rem;
+      color: #292929;
+      margin-bottom: 30px;
+    }
+
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
     }
 
     .button {
@@ -103,47 +127,83 @@
       background: var(--green);
       color: var(--white);
       text-decoration: none;
-      text-transform: uppercase;
       font-weight: 900;
-      padding: 16px 24px;
-      border-radius: 6px;
-      letter-spacing: .5px;
-      margin-right: 10px;
-      margin-bottom: 10px;
+      text-transform: uppercase;
+      padding: 15px 22px;
+      border-radius: 7px;
+      border: 2px solid var(--green);
     }
 
     .button:hover {
       background: var(--green-dark);
+      border-color: var(--green-dark);
     }
 
     .button.secondary {
+      background: transparent;
+      color: var(--black);
+      border-color: var(--black);
+    }
+
+    .button.secondary:hover {
       background: var(--black);
+      color: var(--white);
+    }
+
+    .guide-cover {
+      min-height: 470px;
+      background: #f8f4eb;
+      border: 3px solid var(--black);
+      padding: 42px;
+      box-shadow: 16px 16px 0 var(--green);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .guide-cover small {
+      font-weight: 900;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .guide-cover strong {
+      display: block;
+      font-size: clamp(3rem, 6vw, 5rem);
+      line-height: 0.9;
+      text-transform: uppercase;
+      margin: 18px 0;
+    }
+
+    .guide-cover strong span {
+      color: var(--green);
     }
 
     section {
       padding: 80px 0;
     }
 
-    .dark-section {
-      background: var(--black);
-      color: var(--white);
-    }
-
     h2 {
-      font-size: clamp(2.3rem, 6vw, 4.5rem);
-      line-height: 1;
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      line-height: 0.96;
+      letter-spacing: -2px;
       text-transform: uppercase;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
 
     h2 span {
       color: var(--green);
     }
 
-    .intro {
-      font-size: 1.15rem;
-      max-width: 700px;
-      margin-bottom: 40px;
+    .section-text {
+      max-width: 720px;
+      font-size: 1.12rem;
+      margin-bottom: 36px;
+    }
+
+    .dark {
+      background: var(--black);
+      color: var(--white);
     }
 
     .cards {
@@ -154,135 +214,212 @@
 
     .card {
       background: var(--white);
-      padding: 30px;
-      border-radius: 10px;
       color: var(--black);
+      border-radius: 10px;
+      padding: 28px;
+      min-height: 210px;
     }
 
     .card-number {
-      font-size: 2.4rem;
-      font-weight: 900;
       color: var(--green);
+      font-size: 2.2rem;
+      font-weight: 900;
       margin-bottom: 12px;
     }
 
     .card h3 {
-      font-size: 1.25rem;
-      margin-bottom: 10px;
       text-transform: uppercase;
+      font-size: 1.12rem;
+      margin-bottom: 10px;
     }
 
-    .meal-system {
-      background: var(--cream-dark);
+    .free-guide {
+      background: var(--cream-2);
     }
 
-    .product-box {
+    .free-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 50px;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 55px;
       align-items: center;
     }
 
-    .mock-book {
-      min-height: 430px;
+    .free-box {
       background: var(--cream);
       border: 3px solid var(--black);
-      box-shadow: 15px 15px 0 var(--green);
-      padding: 45px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
+      padding: 35px;
+      box-shadow: 12px 12px 0 var(--green);
     }
 
-    .mock-book small {
-      font-weight: 900;
-      letter-spacing: 2px;
-    }
-
-    .mock-book strong {
-      display: block;
-      font-size: clamp(2.5rem, 5vw, 4.5rem);
-      line-height: .95;
-      margin: 15px 0;
+    .free-box h3 {
+      font-size: 2.25rem;
       text-transform: uppercase;
+      margin-bottom: 18px;
     }
 
-    .mock-book strong span {
-      color: var(--green);
+    .checklist {
+      list-style: none;
+      margin: 22px 0 28px;
     }
 
-    .features {
-      margin: 28px 0;
-    }
-
-    .feature {
-      margin: 12px 0;
+    .checklist li {
+      margin: 10px 0;
       font-weight: 700;
     }
 
-    .feature::before {
+    .checklist li::before {
       content: "✓";
-      display: inline-block;
       color: var(--green);
       font-weight: 900;
       margin-right: 10px;
     }
 
-    .free-guide {
-      text-align: center;
-    }
-
-    .free-box {
-      max-width: 700px;
-      margin: auto;
-      border: 3px solid var(--black);
-      padding: 50px 30px;
-      background: var(--white);
-      box-shadow: 10px 10px 0 var(--green);
-    }
-
     .coming {
+      background: var(--cream);
+    }
+
+    .coming-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 55px;
+      align-items: center;
+    }
+
+    .coming-badge {
       display: inline-block;
       background: var(--black);
       color: var(--white);
-      padding: 6px 12px;
-      font-weight: 900;
-      margin-bottom: 20px;
+      padding: 7px 12px;
+      border-radius: 4px;
       text-transform: uppercase;
+      font-weight: 900;
+      letter-spacing: 1px;
+      font-size: 0.8rem;
+      margin-bottom: 18px;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .feature {
+      background: var(--white);
+      border: 1px solid var(--line);
+      padding: 15px;
+      border-radius: 8px;
+      font-weight: 800;
+    }
+
+    .feature::before {
+      content: "✓ ";
+      color: var(--green);
+    }
+
+    .future-cover {
+      min-height: 440px;
+      background: var(--black);
+      color: var(--white);
+      border: 3px solid var(--black);
+      padding: 40px;
+      box-shadow: 16px 16px 0 var(--green);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .future-cover small {
+      font-weight: 900;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .future-cover strong {
+      display: block;
+      font-size: clamp(3rem, 6vw, 5rem);
+      line-height: 0.9;
+      text-transform: uppercase;
+      margin: 18px 0;
+    }
+
+    .future-cover strong span {
+      color: var(--green);
+    }
+
+    .status {
+      color: var(--green);
+      text-transform: uppercase;
+      font-weight: 900;
+      letter-spacing: 1px;
+      margin-top: 22px;
+    }
+
+    .final-cta {
+      background: var(--green);
+      color: var(--white);
+      text-align: center;
+    }
+
+    .final-cta h2 {
+      max-width: 800px;
+      margin: 0 auto 22px;
+    }
+
+    .final-cta p {
+      max-width: 650px;
+      margin: 0 auto 28px;
+      font-size: 1.1rem;
+    }
+
+    .final-cta .button {
+      background: var(--black);
+      border-color: var(--black);
     }
 
     footer {
       background: var(--black);
       color: var(--white);
       text-align: center;
-      padding: 35px 20px;
+      padding: 32px 20px;
+      font-size: 0.9rem;
     }
 
     footer strong {
       color: var(--green);
     }
 
-    @media (max-width: 750px) {
+    @media (max-width: 820px) {
+      .hero-grid,
+      .free-grid,
+      .coming-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+      }
+
+      .features {
+        grid-template-columns: 1fr;
+      }
+
       h1 {
         letter-spacing: -2px;
       }
 
-      .cards,
-      .product-box {
-        grid-template-columns: 1fr;
-      }
-
       .hero {
-        min-height: auto;
         padding: 60px 0;
       }
 
-      section {
-        padding: 60px 0;
+      .nav-link {
+        display: none;
       }
 
-      .mock-book {
-        min-height: 340px;
+      .guide-cover,
+      .future-cover {
+        min-height: 360px;
       }
     }
   </style>
@@ -292,79 +429,112 @@
 
   <header>
     <div class="container">
-      <div class="brand">
-        THE LAZY <span>ATHLETE</span>
-      </div>
+      <nav>
+        <div class="brand">
+          THE LAZY <span>ATHLETE</span>
+        </div>
+
+        <a class="nav-link" href="#free-guide">
+          Free Starter Week
+        </a>
+      </nav>
     </div>
   </header>
+
 
   <main>
 
     <section class="hero">
-      <div class="container hero-content">
+      <div class="container hero-grid">
 
-        <div class="eyebrow">
-          Real food. Real training. Real life.
+        <div>
+          <div class="eyebrow">
+            Real food. Real training. Real life.
+          </div>
+
+          <h1>
+            Eat Like An Athlete
+            <span>Without Living Like A Bodybuilder.</span>
+          </h1>
+
+          <p class="lead">
+            Practical meals, simple nutrition, and realistic systems
+            for active people who want to eat better without turning
+            food into another full-time job.
+          </p>
+
+          <div class="button-row">
+
+            <a
+              class="button"
+              href="https://lazyathlete.github.io/lazy-athlete-site/The_Lazy_Athlete_Starter_Week_FINAL.pdf"
+              target="_blank"
+              rel="noopener"
+            >
+              Open The Free Starter Week
+            </a>
+
+            <a
+              class="button secondary"
+              href="#meal-system"
+            >
+              See What's Coming
+            </a>
+
+          </div>
         </div>
 
-        <h1>
-          Eat Like An Athlete
-          <span>Without Living Like A Bodybuilder.</span>
-        </h1>
 
-        <p>
-          Simple meals, realistic nutrition, and easy systems
-          for active people who want to eat better without
-          making food a second job.
-        </p>
+        <div class="guide-cover">
 
-        <a class="button" href="#meal-system">
-          See The Meal System
-        </a>
+          <small>Free Guide</small>
 
-      <a class="button"
-   href="The_Lazy_Athlete_Starter_Week_FINAL.pdf"
-   target="_blank"
-   rel="noopener">
-  Get The Free Starter Week
-</a>
+          <strong>
+            Starter
+            <span>Week</span>
+          </strong>
+
+          <p>
+            Seven days of realistic meals, practical nutrition,
+            and simple planning for active people.
+          </p>
+
+        </div>
 
       </div>
     </section>
 
 
-    <section class="dark-section">
-
+    <section class="dark">
       <div class="container">
 
         <h2>
-          You Train Hard.
-          <span>Eating Well Shouldn't Be Harder.</span>
+          Eating Better Shouldn't
+          <span>Take Over Your Life.</span>
         </h2>
 
-        <p class="intro">
-          The Lazy Athlete is for people who care about
-          performance but don't have the time, energy,
-          or desire to obsess over every meal.
+        <p class="section-text">
+          The Lazy Athlete is built around consistency instead of perfection.
+          The goal is not to eat like a fitness influencer. The goal is to
+          make good food choices easier to repeat in real life.
         </p>
 
         <div class="cards">
 
           <div class="card">
             <div class="card-number">01</div>
-            <h3>Easy Meals</h3>
+            <h3>Real Meals</h3>
             <p>
-              Breakfasts, lunches, dinners and snacks
-              that fit real life.
+              Breakfasts, lunches, dinners, and snacks made from normal food.
             </p>
           </div>
 
           <div class="card">
             <div class="card-number">02</div>
-            <h3>Simple Nutrition</h3>
+            <h3>Understand The Why</h3>
             <p>
-              Protein, carbs, recovery and fueling
-              explained without the fitness cult.
+              Simple explanations of protein, carbohydrates, produce,
+              workout fuel, and recovery.
             </p>
           </div>
 
@@ -372,24 +542,82 @@
             <div class="card-number">03</div>
             <h3>Less Friction</h3>
             <p>
-              Grocery lists, shortcuts and meal systems
-              designed to make consistency easier.
+              Grocery shortcuts, emergency meals, and flexible prep systems
+              designed for busy people.
             </p>
           </div>
 
         </div>
-      </div>
 
+      </div>
     </section>
 
 
-    <section id="meal-system" class="meal-system">
-
-      <div class="container product-box">
+    <section id="free-guide" class="free-guide">
+      <div class="container free-grid">
 
         <div>
 
           <div class="eyebrow">
+            Available Now
+          </div>
+
+          <h2>
+            Try The
+            <span>Starter Week</span>
+          </h2>
+
+          <p class="section-text">
+            The free Starter Week gives you seven days of structure
+            without locking you into a rigid diet. Use it as a starting
+            point, repeat what works, and skip what doesn't.
+          </p>
+
+          <a
+            class="button"
+            href="https://lazyathlete.github.io/lazy-athlete-site/The_Lazy_Athlete_Starter_Week_FINAL.pdf"
+            target="_blank"
+            rel="noopener"
+          >
+            Open The Free PDF
+          </a>
+
+        </div>
+
+
+        <div class="free-box">
+
+          <h3>Inside The Guide</h3>
+
+          <ul class="checklist">
+            <li>7 easy breakfasts</li>
+            <li>5 practical lunches</li>
+            <li>5 low-effort dinners</li>
+            <li>10 snack ideas</li>
+            <li>Pre-workout fuel guide</li>
+            <li>Post-workout recovery guide</li>
+            <li>60-minute weekly prep system</li>
+            <li>Starter grocery list</li>
+            <li>7-day meal planner</li>
+            <li>Simple explanations of why it works</li>
+          </ul>
+
+          <p>
+            No payment. No complicated setup. Just open the guide and start.
+          </p>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <section id="meal-system" class="coming">
+      <div class="container coming-grid">
+
+        <div>
+
+          <div class="coming-badge">
             Coming Soon
           </div>
 
@@ -398,86 +626,82 @@
             <span>Meal System</span>
           </h2>
 
-          <p class="intro">
-            A practical four-week system for eating better,
-            fueling your training and actually enjoying
-            your food.
+          <p class="section-text">
+            The full Meal System will expand the Starter Week into a
+            flexible four-week program with more meals, planning tools,
+            nutrition guidance, and ways to adjust the system around
+            training and everyday life.
           </p>
 
           <div class="features">
-            <div class="feature">Easy breakfasts</div>
-            <div class="feature">Fast lunches</div>
-            <div class="feature">Low-effort dinners</div>
-            <div class="feature">Athlete-friendly snacks</div>
+            <div class="feature">40+ realistic meals</div>
+            <div class="feature">20+ snack ideas</div>
+            <div class="feature">4 weeks of meal planning</div>
             <div class="feature">Weekly grocery lists</div>
-            <div class="feature">Pre and post-workout fuel</div>
-            <div class="feature">Simple nutrition guides</div>
-            <div class="feature">Emergency meal ideas</div>
+            <div class="feature">Pre + post-workout fuel</div>
+            <div class="feature">Emergency meal system</div>
+            <div class="feature">Ingredient swaps</div>
+            <div class="feature">Flexible meal options</div>
           </div>
 
         </div>
 
 
-        <div class="mock-book">
+        <div class="future-cover">
 
-          <small>THE LAZY ATHLETE</small>
+          <small>The Lazy Athlete</small>
 
           <strong>
-            MEAL
-            <span>SYSTEM</span>
+            Meal
+            <span>System</span>
           </strong>
 
           <p>
-            4-Week Meal Plan For Active People
+            A flexible four-week system for active people who want
+            better nutrition without overcomplicating food.
           </p>
+
+          <div class="status">
+            Full Version Coming Soon
+          </div>
 
         </div>
 
       </div>
-
     </section>
 
 
-    <section id="free-guide" class="free-guide">
-
+    <section class="final-cta">
       <div class="container">
 
-        <div class="free-box">
+        <h2>
+          Start With One Week.
+        </h2>
 
-          <div class="coming">
-            Free Guide Coming Soon
-          </div>
+        <p>
+          Try the free Starter Week now while the full Lazy Athlete
+          Meal System is being built.
+        </p>
 
-          <h2>
-            7 Easy Breakfasts
-            <span>For Athletes</span>
-          </h2>
-
-          <p class="intro" style="margin-left:auto;margin-right:auto;">
-            Seven realistic breakfast ideas for people who
-            train hard but never know what to eat in the morning.
-          </p>
-
-          <p>
-            Follow <strong>The Lazy Athlete</strong> on Instagram
-            so you don't miss the launch.
-          </p>
-
-        </div>
+        <a
+          class="button"
+          href="https://lazyathlete.github.io/lazy-athlete-site/The_Lazy_Athlete_Starter_Week_FINAL.pdf"
+          target="_blank"
+          rel="noopener"
+        >
+          Get The Free Starter Week
+        </a>
 
       </div>
-
     </section>
 
   </main>
 
 
   <footer>
-    <p>
-      © 2026 <strong>The Lazy Athlete</strong>
-      &nbsp; • &nbsp;
-      Real food. Real results.
-    </p>
+    © 2026 <strong>The Lazy Athlete</strong>
+    &nbsp; | &nbsp;
+    Real food. Real life.
   </footer>
 
 </body>
