@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <meta
+    name="description"
+    content="The Lazy Athlete: realistic meals and nutrition for active people."
+  >
+
+  <title>The Lazy Athlete</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --cream: #f6f0e4;
+      --cream-dark: #e9e0cf;
+      --green: #758f37;
+      --green-dark: #4f6723;
+      --black: #151515;
+      --white: #ffffff;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--cream);
+      color: var(--black);
+      line-height: 1.5;
+    }
+
+    .container {
+      width: min(1100px, 90%);
+      margin: auto;
+    }
+
+    header {
+      padding: 24px 0;
+      border-bottom: 1px solid rgba(0,0,0,.12);
+    }
+
+    .brand {
+      font-weight: 900;
+      font-size: 1.4rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .brand span {
+      color: var(--green);
+    }
+
+    .hero {
+      min-height: 75vh;
+      display: flex;
+      align-items: center;
+      padding: 70px 0;
+    }
+
+    .hero-content {
+      max-width: 850px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: .9rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--green-dark);
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(3.4rem, 9vw, 7rem);
+      line-height: .92;
+      letter-spacing: -4px;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+    }
+
+    h1 span {
+      color: var(--green);
+    }
+
+    .hero p {
+      max-width: 680px;
+      font-size: 1.25rem;
+      margin-bottom: 32px;
+    }
+
+    .button {
+      display: inline-block;
+      background: var(--green);
+      color: var(--white);
+      text-decoration: none;
+      text-transform: uppercase;
+      font-weight: 900;
+      padding: 16px 24px;
+      border-radius: 6px;
+      letter-spacing: .5px;
+      margin-right: 10px;
+      margin-bottom: 10px;
+    }
+
+    .button:hover {
+      background: var(--green-dark);
+    }
+
+    .button.secondary {
+      background: var(--black);
+    }
+
+    section {
+      padding: 80px 0;
+    }
+
+    .dark-section {
+      background: var(--black);
+      color: var(--white);
+    }
+
+    h2 {
+      font-size: clamp(2.3rem, 6vw, 4.5rem);
+      line-height: 1;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    h2 span {
+      color: var(--green);
+    }
+
+    .intro {
+      font-size: 1.15rem;
+      max-width: 700px;
+      margin-bottom: 40px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--white);
+      padding: 30px;
+      border-radius: 10px;
+      color: var(--black);
+    }
+
+    .card-number {
+      font-size: 2.4rem;
+      font-weight: 900;
+      color: var(--green);
+      margin-bottom: 12px;
+    }
+
+    .card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    .meal-system {
+      background: var(--cream-dark);
+    }
+
+    .product-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .mock-book {
+      min-height: 430px;
+      background: var(--cream);
+      border: 3px solid var(--black);
+      box-shadow: 15px 15px 0 var(--green);
+      padding: 45px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .mock-book small {
+      font-weight: 900;
+      letter-spacing: 2px;
+    }
+
+    .mock-book strong {
+      display: block;
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      line-height: .95;
+      margin: 15px 0;
+      text-transform: uppercase;
+    }
+
+    .mock-book strong span {
+      color: var(--green);
+    }
+
+    .features {
+      margin: 28px 0;
+    }
+
+    .feature {
+      margin: 12px 0;
+      font-weight: 700;
+    }
+
+    .feature::before {
+      content: "✓";
+      display: inline-block;
+      color: var(--green);
+      font-weight: 900;
+      margin-right: 10px;
+    }
+
+    .free-guide {
+      text-align: center;
+    }
+
+    .free-box {
+      max-width: 700px;
+      margin: auto;
+      border: 3px solid var(--black);
+      padding: 50px 30px;
+      background: var(--white);
+      box-shadow: 10px 10px 0 var(--green);
+    }
+
+    .coming {
+      display: inline-block;
+      background: var(--black);
+      color: var(--white);
+      padding: 6px 12px;
+      font-weight: 900;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+    }
+
+    footer {
+      background: var(--black);
+      color: var(--white);
+      text-align: center;
+      padding: 35px 20px;
+    }
+
+    footer strong {
+      color: var(--green);
+    }
+
+    @media (max-width: 750px) {
+      h1 {
+        letter-spacing: -2px;
+      }
+
+      .cards,
+      .product-box {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        min-height: auto;
+        padding: 60px 0;
+      }
+
+      section {
+        padding: 60px 0;
+      }
+
+      .mock-book {
+        min-height: 340px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="container">
+      <div class="brand">
+        THE LAZY <span>ATHLETE</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="hero">
+      <div class="container hero-content">
+
+        <div class="eyebrow">
+          Real food. Real training. Real life.
+        </div>
+
+        <h1>
+          Eat Like An Athlete
+          <span>Without Living Like A Bodybuilder.</span>
+        </h1>
+
+        <p>
+          Simple meals, realistic nutrition, and easy systems
+          for active people who want to eat better without
+          making food a second job.
+        </p>
+
+        <a class="button" href="#meal-system">
+          See The Meal System
+        </a>
+
+        <a class="button secondary" href="#free-guide">
+          Free Guide Coming Soon
+        </a>
+
+      </div>
+    </section>
+
+
+    <section class="dark-section">
+
+      <div class="container">
+
+        <h2>
+          You Train Hard.
+          <span>Eating Well Shouldn't Be Harder.</span>
+        </h2>
+
+        <p class="intro">
+          The Lazy Athlete is for people who care about
+          performance but don't have the time, energy,
+          or desire to obsess over every meal.
+        </p>
+
+        <div class="cards">
+
+          <div class="card">
+            <div class="card-number">01</div>
+            <h3>Easy Meals</h3>
+            <p>
+              Breakfasts, lunches, dinners and snacks
+              that fit real life.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-number">02</div>
+            <h3>Simple Nutrition</h3>
+            <p>
+              Protein, carbs, recovery and fueling
+              explained without the fitness cult.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-number">03</div>
+            <h3>Less Friction</h3>
+            <p>
+              Grocery lists, shortcuts and meal systems
+              designed to make consistency easier.
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+    </section>
+
+
+    <section id="meal-system" class="meal-system">
+
+      <div class="container product-box">
+
+        <div>
+
+          <div class="eyebrow">
+            Coming Soon
+          </div>
+
+          <h2>
+            The Lazy Athlete
+            <span>Meal System</span>
+          </h2>
+
+          <p class="intro">
+            A practical four-week system for eating better,
+            fueling your training and actually enjoying
+            your food.
+          </p>
+
+          <div class="features">
+            <div class="feature">Easy breakfasts</div>
+            <div class="feature">Fast lunches</div>
+            <div class="feature">Low-effort dinners</div>
+            <div class="feature">Athlete-friendly snacks</div>
+            <div class="feature">Weekly grocery lists</div>
+            <div class="feature">Pre and post-workout fuel</div>
+            <div class="feature">Simple nutrition guides</div>
+            <div class="feature">Emergency meal ideas</div>
+          </div>
+
+        </div>
+
+
+        <div class="mock-book">
+
+          <small>THE LAZY ATHLETE</small>
+
+          <strong>
+            MEAL
+            <span>SYSTEM</span>
+          </strong>
+
+          <p>
+            4-Week Meal Plan For Active People
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <section id="free-guide" class="free-guide">
+
+      <div class="container">
+
+        <div class="free-box">
+
+          <div class="coming">
+            Free Guide Coming Soon
+          </div>
+
+          <h2>
+            7 Easy Breakfasts
+            <span>For Athletes</span>
+          </h2>
+
+          <p class="intro" style="margin-left:auto;margin-right:auto;">
+            Seven realistic breakfast ideas for people who
+            train hard but never know what to eat in the morning.
+          </p>
+
+          <p>
+            Follow <strong>The Lazy Athlete</strong> on Instagram
+            so you don't miss the launch.
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <footer>
+    <p>
+      © 2026 <strong>The Lazy Athlete</strong>
+      &nbsp; • &nbsp;
+      Real food. Real results.
+    </p>
+  </footer>
+
+</body>
+</html>
